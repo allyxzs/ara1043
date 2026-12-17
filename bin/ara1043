@@ -1,0 +1,12 @@
+#!/bin/sh
+# Launcher for ARA 1043 — Wind Energy Guardian.
+# Uses the release binary if it exists; otherwise builds/runs with the
+# system cargo. No external crates are downloaded.
+set -eu
+RAIZ=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+BIN="$RAIZ/target/release/ara1043"
+if [ -x "$BIN" ]; then
+  exec "$BIN" "$@"
+fi
+cd "$RAIZ"
+exec cargo run --release --quiet -- "$@"
