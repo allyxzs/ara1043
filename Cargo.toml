@@ -1,0 +1,18 @@
+[package]
+name = "ara1043"
+version = "1.0.0"
+edition = "2021"
+description = "ARA 1043 Wind Energy Guardian - local wind-turbine risk prevention, no external crates"
+license = "MIT"
+
+[lib]
+name = "ara1043"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ara1043"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
